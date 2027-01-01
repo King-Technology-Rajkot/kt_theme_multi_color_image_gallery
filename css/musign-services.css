@@ -1,0 +1,998 @@
+/* ============================================================
+   EXACT musign.net/en Services Horizontal Showcase Replica
+   (Applied to Page 1: Multi One)
+   - Centered card (--sw: 76.5vw, --sg: 5.6vw) with side peeks
+   - Continuous separate .sv-names text ribbon with parallax
+     speed synced so active word aligns to viewport center
+   - mix-blend-mode: difference + active .on opacity: 1 / .55
+   - Per-card scale & --dim overlay + inner image parallax
+   - Exact .sv-cap 3-column bottom caption with delayed fade-up
+   ============================================================ */
+
+:root {
+  --ms-bg: #0b0b0d;
+  --ms-fg: #ffffff;
+  --ms-muted: rgba(255, 255, 255, 0.58);
+  --ms-sw: 76.5vw;
+  --ms-sg: 5.6vw;
+  --ms-sh: min(43vw, calc(100vh - 238px));
+  --ms-st: 96px;
+}
+
+body.ms-active {
+  background-color: var(--ms-bg);
+  overflow: hidden;
+}
+
+body.ms-active .cd-hero-slider {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  background-color: var(--ms-bg);
+}
+
+body.ms-active .cd-hero-slider > li:nth-of-type(n) {
+  background-color: var(--ms-bg) !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+}
+
+/* Floating dark pill navbar on Page 1 */
+body.ms-active .cd-slider-nav {
+  top: 16px;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+body.ms-active .cd-slider-nav nav {
+  width: auto;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+body.ms-active .tm-navbar-bg {
+  background: rgba(18, 18, 22, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 8px 6px 18px;
+  gap: 8px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+
+body.ms-active .cd-slider-nav a.navbar-brand {
+  color: #fff;
+  font-size: 1.4rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  height: 38px !important;
+  width: auto !important;
+  padding: 0 10px 0 0;
+  white-space: nowrap;
+}
+
+body.ms-active .tm-brand-icon {
+  color: #fff;
+  font-size: 1.7rem !important;
+  padding: 0 !important;
+  margin-right: 8px !important;
+}
+
+body.ms-active .cd-slider-nav .navbar-nav {
+  background: transparent;
+  align-items: center;
+}
+
+body.ms-active .cd-slider-nav a,
+body.ms-active .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  width: auto !important;
+  height: 34px !important;
+  line-height: 34px;
+  padding: 0 14px;
+  font-size: 1.15rem !important;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.ms-active .cd-slider-nav .nav-item.selected .nav-link,
+body.ms-active .cd-slider-nav .nav-item:nth-of-type(n).selected .nav-link {
+  background-color: #ffffff;
+  color: #0b0b0d;
+}
+
+body.ms-active .cd-slider-nav .nav-item:nth-of-type(n) .nav-link:hover,
+body.ms-active .cd-slider-nav .nav-item:nth-of-type(n) .nav-link:focus {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+body.ms-active .cd-slider-nav .nav-item.selected .nav-link:hover {
+  background-color: #ffffff;
+  color: #0b0b0d;
+}
+
+body.ms-active .navbar-toggler {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 1.6rem;
+  position: static;
+  margin-left: auto;
+}
+
+body.ms-active .tm-footer {
+  display: none;
+}
+
+/* ---- Main Pinned Stage (.sv-pin equivalent) ---- */
+.sv-pin {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--ms-bg);
+  color: var(--ms-fg);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.sv-pin.is-dragging {
+  cursor: grabbing;
+}
+
+/* Subtle drifting snow / dust particles */
+.sv-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top-left eyebrow label */
+.sv-k {
+  position: absolute;
+  top: 56px;
+  left: clamp(20px, 2.8vw, 44px);
+  z-index: 4;
+  margin: 0 !important;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-muted);
+  pointer-events: none;
+}
+
+/* ---- Sibling 1: Horizontal Card Track (.sv-track) ---- */
+.sv-track {
+  position: absolute;
+  top: var(--ms-st);
+  left: calc((100vw - var(--ms-sw)) / 2);
+  height: var(--ms-sh);
+  display: flex;
+  align-items: center;
+  gap: var(--ms-sg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.sv-s {
+  --dim: 0;
+  position: relative;
+  flex: 0 0 var(--ms-sw);
+  width: var(--ms-sw);
+  height: var(--ms-sh);
+  overflow: hidden;
+  background: #141418;
+  will-change: transform;
+  transform-origin: center center;
+  cursor: pointer;
+}
+
+.sv-pin.is-dragging .sv-s {
+  cursor: grabbing;
+}
+
+.sv-s img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.16);
+}
+
+/* Per-card dimming overlay controlled by distance from center */
+.sv-s::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: var(--dim);
+  pointer-events: none;
+  transition: opacity 0.15s linear;
+}
+
+/* ---- Sibling 2: Separate Continuous Giant Text Ribbon (.sv-names) ---- */
+.sv-pin .sv-names {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: calc(var(--ms-st) + var(--ms-sh) / 2);
+  transform: translate3d(0px, -50%, 0);
+  margin: 0 !important;
+  padding: 0;
+  width: max-content !important;
+  max-width: none !important;
+  display: flex;
+  align-items: center;
+  gap: 6vw;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Open Sans", sans-serif;
+  font-size: 5.6vw !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.sv-names span {
+  display: inline-block;
+  flex: 0 0 auto;
+  opacity: 0.55;
+  transition: opacity 0.5s ease;
+}
+
+.sv-names span.on {
+  opacity: 1;
+}
+
+/* ---- Sibling 3: Bottom Metadata Caption (.sv-cap / .sv-d) ---- */
+.sv-cap {
+  position: absolute;
+  z-index: 4;
+  left: calc((100vw - var(--ms-sw)) / 2);
+  right: calc((100vw - var(--ms-sw)) / 2);
+  top: calc(var(--ms-st) + var(--ms-sh) + 22px);
+  pointer-events: none;
+}
+
+.sv-d {
+  position: relative;
+  height: 92px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sv-d-item {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 30% 1fr auto;
+  gap: 32px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.sv-d-item.on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s 0.22s ease, transform 0.45s 0.22s ease;
+  pointer-events: auto;
+}
+
+.sv-d-item h3 {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+.sv-d-item h3 span {
+  display: block;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Open Sans", sans-serif;
+  font-size: max(20px, 1.5vw);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.sv-d-item h3 em {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.6;
+}
+
+.sv-desc {
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 34em;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.sv-r {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sv-no-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sv-no {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sv-no b {
+  font-weight: 700;
+  color: #fff;
+}
+
+.sv-nav-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sv-nav-btn:hover:not(:disabled) {
+  background-color: #fff;
+  border-color: #fff;
+  color: #0b0b0d;
+}
+
+.sv-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.sv-r a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.sv-r a:hover,
+.sv-r a:focus {
+  color: #fff;
+  opacity: 0.65;
+}
+
+/* ---- Bottom Status / Scroll Progress Ring ---- */
+.sv-bottom-bar {
+  position: absolute;
+  left: clamp(20px, 2.8vw, 44px);
+  right: clamp(20px, 2.8vw, 44px);
+  bottom: 16px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+  pointer-events: none;
+}
+
+.sv-footer-link {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 1px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sv-footer-link:hover,
+.sv-footer-link:focus {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.sv-bottom-center {
+  display: flex;
+  justify-content: center;
+}
+
+.sv-ring-svg {
+  width: 22px;
+  height: 22px;
+  transform: rotate(-90deg);
+}
+
+.sv-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+}
+
+.sv-ring-fg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.sv-bottom-right {
+  text-align: right;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sv-bottom-right span {
+  margin-left: 14px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Subtle Custom Trailing Cursor Dot ---- */
+.sv-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.22s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease;
+}
+
+.sv-pin:hover .sv-cursor {
+  opacity: 1;
+}
+
+.sv-pin.is-dragging .sv-cursor {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 991px) {
+  :root {
+    --ms-sw: 82vw;
+    --ms-sg: 5vw;
+    --ms-sh: min(50vw, calc(100vh - 260px));
+    --ms-st: 88px;
+  }
+
+  body.ms-active .tm-navbar-bg {
+    border-radius: 20px;
+    padding: 8px 16px;
+    width: 100%;
+    max-width: 94vw;
+  }
+
+  body.ms-active .tm-navbar {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: rgba(18, 18, 22, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  body.ms-active .cd-slider-nav .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sv-pin .sv-names {
+    font-size: 7.4vw !important;
+    gap: 8vw;
+  }
+
+  .sv-d {
+    height: 120px;
+  }
+
+  .sv-d-item {
+    grid-template-columns: 1fr auto;
+    gap: 10px 20px;
+  }
+
+  .sv-desc {
+    grid-column: 1 / -1;
+    order: 3;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --ms-sw: 86vw;
+    --ms-sg: 4.5vw;
+    --ms-sh: min(62vw, 46vh);
+    --ms-st: 84px;
+  }
+
+  .sv-pin .sv-names {
+    font-size: 9.5vw !important;
+    gap: 10vw;
+  }
+
+  .sv-cursor {
+    display: none;
+  }
+
+  .sv-k {
+    top: 62px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-names span,
+  .sv-d-item,
+  .sv-d-item.on,
+  .ms-card,
+  .ms-page-head {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   Unified Dark Editorial UI for Tab 4 (Our Team) & Tab 5 (Contact)
+   Matches Tabs 1–3 visual language: #0b0b0d canvas, particles,
+   floating pill nav, uppercase display type, hairline cards
+   ============================================================ */
+
+.ms-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--ms-bg);
+  color: var(--ms-fg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.ms-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ms-page::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ms-page::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.ms-page .sv-particles {
+  position: fixed;
+  pointer-events: none;
+}
+
+.ms-page-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--ms-sw);
+  margin: auto;
+  padding: 96px 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ms-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.cd-hero-slider li.selected .ms-page-head {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+
+.ms-page-title {
+  margin: 0 !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Open Sans", sans-serif;
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ms-page-meta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+
+.ms-page-meta span {
+  margin-left: 12px;
+  color: #ffffff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Shared Dark Hairline Cards ---- */
+.ms-card {
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.cd-hero-slider li.selected .ms-card {
+  opacity: 1;
+  transform: none;
+}
+
+.cd-hero-slider li.selected .ms-card:nth-child(1) { transition-delay: 0.22s; }
+.cd-hero-slider li.selected .ms-card:nth-child(2) { transition-delay: 0.28s; }
+.cd-hero-slider li.selected .ms-card:nth-child(3) { transition-delay: 0.34s; }
+.cd-hero-slider li.selected .ms-card:nth-child(4) { transition-delay: 0.40s; }
+.cd-hero-slider li.selected .ms-card:nth-child(5) { transition-delay: 0.46s; }
+.cd-hero-slider li.selected .ms-card:nth-child(6) { transition-delay: 0.52s; }
+
+.ms-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.ms-card-no {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.44);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-card-title {
+  margin: 0 !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Open Sans", sans-serif;
+  font-size: clamp(18px, 1.35vw, 22px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.ms-card-text {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-shadow: none !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* ---- Tab 4: Our Team Bento Grid ---- */
+.ms-team-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.ms-card-hero {
+  grid-column: span 6;
+  padding: 26px 30px;
+}
+
+.ms-card-hero .ms-card-text {
+  max-width: 78ch !important;
+  font-size: 14.5px !important;
+}
+
+.ms-card-half {
+  grid-column: span 3;
+}
+
+.ms-card-third {
+  grid-column: span 2;
+}
+
+/* ---- Tab 5: Contact Grid & Dark Form / Map ---- */
+.ms-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ms-contact-panel,
+.ms-map-panel {
+  padding: 28px;
+}
+
+.ms-contact-lead {
+  margin-bottom: 6px !important;
+}
+
+.ms-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ms-field {
+  width: 100%;
+}
+
+.ms-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: "Open Sans", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 12px 16px;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ms-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ms-input:focus {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ms-textarea {
+  height: 118px;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.ms-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.ms-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  color: #0b0b0d;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.ms-submit-btn:hover,
+.ms-submit-btn:focus {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.ms-map-wrap {
+  margin-top: 8px;
+  flex: 1 1 auto;
+  min-height: 300px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141418;
+}
+
+.ms-map-wrap #google-map {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  filter: grayscale(1) invert(0.92) contrast(0.95);
+}
+
+/* ---- Bottom Status Bar on Tab 4 & Tab 5 ---- */
+.ms-page-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 14px clamp(20px, 2.8vw, 44px) 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ms-social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ms-social-links a {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-social-links a:hover,
+.ms-social-links a:focus {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0b0b0d;
+}
+
+/* ---- Responsive for Tab 4 & Tab 5 ---- */
+@media (max-width: 991px) {
+  .ms-page-inner {
+    max-width: 90vw;
+    padding: 88px 0 28px;
+    gap: 18px;
+  }
+
+  .ms-card-half,
+  .ms-card-third {
+    grid-column: span 3;
+  }
+
+  .ms-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-map-wrap,
+  .ms-map-wrap #google-map {
+    min-height: 260px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ms-page-inner {
+    max-width: 92vw;
+    padding: 86px 0 24px;
+  }
+
+  .ms-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ms-card-hero,
+  .ms-card-half,
+  .ms-card-third {
+    grid-column: span 6;
+    padding: 20px;
+  }
+
+  .ms-contact-panel,
+  .ms-map-panel {
+    padding: 20px;
+  }
+
+  .ms-page-footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .ms-page-footer .sv-bottom-right {
+    text-align: center;
+  }
+}
